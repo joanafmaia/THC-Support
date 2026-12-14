@@ -20,7 +20,7 @@ import {
 } from "../lib/schedule.js";
 import { answer } from "../lib/respond.js";
 import { buildEventSelectMenu, buildCreateSetupModal } from "../lib/components.js";
-import { memberCanUseBot, deniedBotAccessEmbed } from "../lib/permissions.js";
+import { memberCanUseBot, deniedBotAccessEmbed, isAllowlistedUser } from "../lib/permissions.js";
 import { autocompleteEventId, handleEventComponent } from "./eventUi.js";
 
 function idOption(option, { required = true, description = "Event ID" } = {}) {
@@ -42,6 +42,7 @@ function mentionsEveryone(message) {
 function missingMentionPermission(interaction, message) {
   return (
     mentionsEveryone(message) &&
+    !isAllowlistedUser(interaction) &&
     !interaction.memberPermissions?.has(PermissionFlagsBits.MentionEveryone)
   );
 }
@@ -55,7 +56,7 @@ export default {
   data: new SlashCommandBuilder()
     .setName("event")
     .setDescription("Create and manage scheduled events (UTC)")
-    // Visibility is open; R4/R5 (or Administrator) are enforced in execute.
+    // Visibility is open; R4/R5, listed user IDs, or Administrator are enforced in execute.
     .setDefaultMemberPermissions(null)
     .setDMPermission(false)
 

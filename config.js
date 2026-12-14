@@ -60,6 +60,12 @@ export const CONFIG = {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean),
+
+  // User IDs that may use the bot without an R4/R5 role or Administrator.
+  ALLOWED_USER_IDS: (process.env.ALLOWED_USER_IDS || "1564482254166687828")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
 };
 
 export default CONFIG;
